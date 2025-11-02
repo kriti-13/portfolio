@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: #888;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #888;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease 0.3s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section {
+            padding: 100px 50px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            margin-bottom: 60px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            background: #1a1a1a;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            color: #333;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-item p {
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: #fff;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #666;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #fff;
+            color: #000;
+            border: none;
+            font-size: 16px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #888;
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #000;
+            border-top: 1px solid #333;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">MODEL</div>
+        <nav class="nav">
+            <a href="#portfolio">PORTFOLIO</a>
+            <a href="#about">ABOUT</a>
+            <a href="#contact">CONTACT</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>PRAKRUTHI SIDDARAMANNA</h1>
+            <p>FASHION MODEL & CREATIVE</p>
+        </div>
+    </section>
+
+    <section id="portfolio" class="section">
+        <h2 class="section-title">PORTFOLIO</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/htF9VJ9N/Whats-App-Image-2025-10-22-at-19-53-16-41bdd7f0.jpg" alt="Portfolio Image 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/c45F27Vk/Whats-App-Image-2025-10-22-at-19-53-17-f080e311.jpg" alt="Portfolio Image 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/7h522zmD/Whats-App-Image-2025-10-22-at-19-53-17-3c34dc2c.jpg" alt="Portfolio Image 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/8CydfTTG/Whats-App-Image-2025-10-18-at-07-43-26-3d8622b2.jpg" alt="Portfolio Image 4">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/R0bfVGT0/Whats-App-Image-2025-10-18-at-07-41-02-08d42ddc.jpg" alt="Portfolio Image 5">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.postimg.cc/tCy1bLHJ/Whats-App-Image-2025-09-21-at-15-16-33-d63d9067.jpg" alt="Portfolio Image 6">
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section" style="background: #0a0a0a;">
+        <h2 class="section-title">ABOUT</h2>
+        <div class="stats">
+            <div class="stat-item">
+                <h3>5'3"</h3>
+                <p>HEIGHT</p>
+            </div>
+            <div class="stat-item">
+                <h3>32-28-30</h3>
+                <p>MEASUREMENTS</p>
+            </div>
+            <div class="stat-item">
+                <h3>5</h3>
+                <p>SHOE SIZE</p>
+            </div>
+            <div class="stat-item">
+                <h3>BROWN</h3>
+                <p>EYES</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2 class="section-title">GET IN TOUCH</h2>
+       <!-- ✅ Contact Form connected to Formspree -->
+<form action="https://formspree.io/f/mrborlbj" method="POST" class="contact-form">
+    <div class="form-group">
+        <input type="text" name="name" placeholder="NAME" required>
+    </div>
+    <div class="form-group">
+        <input type="email" name="email" placeholder="EMAIL" required>
+    </div>
+    <div class="form-group">
+        <input type="text" name="subject" placeholder="SUBJECT">
+    </div>
+    <div class="form-group">
+        <textarea name="message" placeholder="MESSAGE" required></textarea>
+    </div>
+    <button type="submit" class="submit-btn">SEND MESSAGE</button>
+</form>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Model Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            e.target.reset();
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
